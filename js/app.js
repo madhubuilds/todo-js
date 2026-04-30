@@ -19,9 +19,19 @@ const addTask = (task) => {
 };
 
 const renderTasks = () => {
-  todoList.innerHTML = tasks.map((task, index) => {
-    return `<li class='todo-item'>${task}</li>`;
-  });
+  const newTask = document.createElement("li");
+  todoList.appendChild(newTask);
+  newTask.textContent = inputValue.value;
+  inputValue.value = "";
+  deleteTask(newTask);
+};
+const deleteTask = (taskElement) => {
+  const deleteBtn = document.createElement("button");
+  deleteBtn.textContent = "Delete";
+  taskElement.appendChild(deleteBtn);
+  deleteBtn.onclick = () => {
+    todoList.removeChild(taskElement);
+  };
 };
 
 addBtn.addEventListener("click", (e) => {
