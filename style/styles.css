@@ -13,15 +13,28 @@ body {
   justify-content: center;
   align-items: center;
   height: 100vh;
+  background-color: rgba(137, 43, 226, 0.26);
+}
+.form-container {
+  background-color: rgba(143, 250, 241, 0.322);
+  padding: 1rem;
+  border-radius: 0.5em;
+  width: 40vw;
 }
 .title {
-  font-size: large;
+  font-size: 2rem;
   font-weight: bold;
-  text-align: center;
+}
+.input-container {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  gap: 10px;
 }
 .input-value {
-  padding: 1rem;
+  padding: 0.8rem;
   border: none;
+  width: 100%;
   border-radius: 0.5em;
 }
 .add-btn {
@@ -59,4 +72,9 @@ li > button {
   color: aliceblue;
   font-weight: bold;
   cursor: pointer;
+}
+@media (max-width: 768px) {
+  .form-container {
+    width: 90vw;
+  }
 }

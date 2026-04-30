@@ -13,29 +13,36 @@ const todoList = document.querySelector(".todo-list");
 // Tasks array
 let tasks = [];
 
-const addTask = (task) => {
-  tasks.push(task);
-  console.log(tasks);
+const addTask = (taskText) => {
+  tasks.push({
+    id: Date.now(),
+    text: taskText,
+    completed: false,
+  });
 };
 
 const renderTasks = () => {
-  const newTask = document.createElement("li");
-  todoList.appendChild(newTask);
-  newTask.textContent = inputValue.value;
-  inputValue.value = "";
-  deleteTask(newTask);
-};
-const deleteTask = (taskElement) => {
-  const deleteBtn = document.createElement("button");
-  deleteBtn.textContent = "Delete";
-  taskElement.appendChild(deleteBtn);
-  deleteBtn.onclick = () => {
-    todoList.removeChild(taskElement);
-  };
-};
+  todoList.innerHTML = "";
 
+  tasks.forEach((task) => {
+    const li = document.createElement("li");
+    li.textContent = task.text;
+
+    const deleteBen = document.createElement("button");
+    deleteBen.textContent = "Delete";
+    deleteBen.onclick = () => {
+      tasks = tasks.filter((t) => t.id !== task.id);
+      renderTasks();
+    };
+    li.appendChild(deleteBen);
+    todoList.appendChild(li);
+  });
+}; 
 addBtn.addEventListener("click", (e) => {
-  e.preventDefault();
-  addTask(inputValue.value);
+  const value = inputValue.value.trim();
+  if (!value) return alert("Please enter a task");
+
+  addTask(value);
+  inputValue.value = "";
   renderTasks();
 });
